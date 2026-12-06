@@ -1,0 +1,80 @@
+﻿<Window x:Class="Tetris.MainMenu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Тетрис - Меню" MinHeight="600" MinWidth="700"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="/Fonts/PressStart2P.ttf#Press Start 2P"
+        Background="#0a071a"
+        Focusable="True">
+    <Viewbox Stretch="Uniform">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" >
+
+            <TextBlock Text="ТЕТРИС" Foreground="White" FontSize="56" FontWeight="Bold"  
+               HorizontalAlignment="Center" Margin="0,0,0,40">
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="White" BlurRadius="20" ShadowDepth="0" Opacity="0.8"/>
+                </TextBlock.Effect>
+            </TextBlock>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,40">
+
+                <!-- ЛЁГКИЙ -->
+                <Border Width="180" Height="220" Margin="10" Background="#05030d" CornerRadius="0"
+                BorderBrush="#00F000" BorderThickness="3" Cursor="Hand" MouseLeftButtonUp="Easy_Click">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#00F000" BlurRadius="15" ShadowDepth="0" Opacity="0.5"/>
+                    </Border.Effect>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="ЛЕГКИЙ" Foreground="#00F000" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                        <Image Source="/Images/easy.png" Width="100" Height="100" HorizontalAlignment="Center" Margin="0,0,0,15" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                    </StackPanel>
+                </Border>
+
+                <!-- СРЕДНИЙ -->
+                <Border Width="180" Height="220" Margin="10" Background="#05030d" CornerRadius="0"
+                BorderBrush="#F0A000" BorderThickness="3" Cursor="Hand" MouseLeftButtonUp="Medium_Click">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#F0A000" BlurRadius="15" ShadowDepth="0" Opacity="0.5"/>
+                    </Border.Effect>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="СРЕДНИЙ" Foreground="#F0A000" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                        <Image Source="/Images/normal.png" Width="100" Height="100" HorizontalAlignment="Center" Margin="0,0,0,15" RenderOptions.BitmapScalingMode="NearestNeighbor" >
+                        </Image>
+                    </StackPanel>
+                </Border>
+
+                <!-- СЛОЖНЫЙ -->
+                <Border Width="180" Height="220" Margin="10" Background="#05030d" CornerRadius="0"
+                BorderBrush="#F00000" BorderThickness="3" Cursor="Hand" MouseLeftButtonUp="Hard_Click">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#F00000" BlurRadius="15" ShadowDepth="0" Opacity="0.5"/>
+                    </Border.Effect>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="СЛОЖНЫЙ" Foreground="#F00000" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                        <Image Source="/Images/hard.png" Width="100" Height="100" HorizontalAlignment="Center" Margin="0,0,0,15" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+
+            <!-- Кнопки Рекордов и Выхода -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="Рекорды" Width="150" Height="40" FontSize="20" Margin="10" Click="Records_Click" >
+                    <Button.Effect>
+                        <DropShadowEffect/>
+                    </Button.Effect>
+                </Button>
+                <Button Content="Выход" Width="150" Height="40" FontSize="20" Margin="10" Click="Exit_Click"/>
+            </StackPanel>
+
+            <!-- Панель рекордов (скрыта по умолчанию) -->
+            <Border x:Name="RecordsPanel" BorderBrush="#57031f" BorderThickness="1" Background="#05030d" 
+            Visibility="Collapsed" Padding="15" Margin="0,20,0,0" MinWidth="350">
+                <TextBlock x:Name="RecordsText" Foreground="#DDD" FontSize="14" TextAlignment="Center"/>
+            </Border>
+            <TextBlock Text="Сделано для курсовой работы, студент: Лактионов А.А, Группа: И353Б" Foreground="#AAA" FontSize="8" Margin="0,6" TextAlignment="Center"/>
+        </StackPanel>
+    </Viewbox>
+
+    
+</Window>

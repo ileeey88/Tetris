@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Images\easy.png" />
+    <None Remove="Images\hard.png" />
+    <None Remove="Images\normal.png" />
+    <None Remove="Sounds\bgm.mp3" />
+    <None Remove="Sounds\bgm.wav" />
+    <None Remove="Sounds\fail.wav" />
+    <None Remove="Sounds\line.wav" />
+    <None Remove="Sounds\menu.wav" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="3.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Sounds\bgm.wav" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Fonts\PressStart2P.ttf" />
+    <Resource Include="Images\easy.png" />
+    <Resource Include="Images\hard.png" />
+    <Resource Include="Images\normal.png" />
+    <Resource Include="Sounds\fail.wav" />
+    <Resource Include="Sounds\line.wav" />
+    <Resource Include="Sounds\menu.wav" />
+  </ItemGroup>
+
+</Project>
