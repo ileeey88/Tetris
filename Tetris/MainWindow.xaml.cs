@@ -39,8 +39,6 @@ namespace Tetris
         {
             InitializeComponent();
             timer.Tick += Timer_Tick;
-
-            // 1. Сначала определяем сложность (ваш код)
             if (difficultyIndex == 0) { baseIntervalMs = 800; difficultyName = "Лёгкий"; }
             else if (difficultyIndex == 2) { baseIntervalMs = 300; difficultyName = "Сложный"; }
             else { baseIntervalMs = 500; difficultyName = "Средний"; }
@@ -51,44 +49,31 @@ namespace Tetris
             UpdateInfo();
             FocusGame();
         }
-
         private void Timer_Tick(object sender, EventArgs e)
         {
-            // Если игра на паузе или окончена — ничего не делаем
             if (isPaused || engine.IsGameOver) return;
-
-            // 1. Запоминаем счёт ДО того, как движок сделает ход
             int oldScore = engine.Score;
-
-            // 2. Двигаем игру на один шаг (падает фигура, стираются линии и т.д.)
             engine.Tick();
             Redraw();
             UpdateInfo();
-
-            // 3. Сравниваем счёт: если он увеличился, значит, линия собралась!
             if (engine.Score > oldScore)
             {
                 AudioManager.PlaySound("line.wav");
             }
-
-            // 4. Проверяем на проигрыш
             if (engine.IsGameOver)
             {
                 GameOver();
             }
         }
-
         private void UpdateSpeed()
         {
             int interval = (int)(baseIntervalMs * Math.Pow(0.9, engine.Level - 1));
             if (interval < 80) interval = 80;
             timer.Interval = TimeSpan.FromMilliseconds(interval);
         }
-
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
             if (engine.IsGameOver) return;
-
             switch (e.Key)
             {
                 case Key.Left: engine.TryMove(-1, 0); break;
@@ -103,7 +88,6 @@ namespace Tetris
             UpdateInfo();
             e.Handled = true;
         }
-
         private void TogglePause()
         {
             if (engine.IsGameOver) return;
@@ -121,13 +105,11 @@ namespace Tetris
                 PauseButton.Content = "Пауза";
             }
         }
-
         private void Pause_Click(object sender, RoutedEventArgs e)
         {
             TogglePause();
             FocusGame();
         }
-
         private void GameOver()
         {
             AudioManager.PlaySound("fail.wav");
@@ -136,7 +118,6 @@ namespace Tetris
             NameTextBox.Text = "";
             GameOverOverlay.Visibility = Visibility.Visible;
         }
-
         private void SaveRecord_Click(object sender, RoutedEventArgs e)
         {
             var records = Records.Load();
@@ -144,7 +125,6 @@ namespace Tetris
             GameOverOverlay.Visibility = Visibility.Collapsed;
             ToMenu_Click(null, null);
         }
-
         private void ToMenu_Click(object sender, RoutedEventArgs e)
         {
             if (outputDevice != null)
@@ -153,15 +133,9 @@ namespace Tetris
             }
             ReturnToMenu();
         }
-
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
-            // Если мы уже переходим в меню, просто разрешаем окну закрыться
             if (isReturningToMenu) return;
-
-            // Если игра идет и есть очки, спрашиваем подтверждение
-
-            // Если игрок согласился выйти, останавливаем музыку и показываем меню
             AudioManager.StopMusic();
             var menu = new MainMenu();
             menu.Show();
@@ -175,21 +149,12 @@ namespace Tetris
             timer.Stop();
             var menu = new MainMenu();
             menu.Show();
-
-            // Скрываем текущее окно игры
             this.Hide();
-
-            // И закрываем его чуть позже, когда интерфейс освободится
             this.Dispatcher.InvokeAsync(() => this.Close());
         }
-
-        // ==================== ОТРИСОВКА ====================
-
         private void Redraw()
         {
             GameCanvas.Children.Clear();
-
-            // Отрисовка упавших фигур
             for (int y = 0; y < GameEngine.BoardHeight; y++)
             {
                 for (int x = 0; x < GameEngine.BoardWidth; x++)
@@ -200,8 +165,6 @@ namespace Tetris
                     }
                 }
             }
-
-            // Отрисовка текущей падающей фигуры
             if (!engine.IsGameOver)
             {
                 foreach (var (x, y) in engine.GetCells(engine.CurrentType, engine.CurrentRotation, engine.CurrentX, engine.CurrentY))
@@ -211,7 +174,6 @@ namespace Tetris
                 }
             }
         }
-
         private void DrawCell(Canvas canvas, int x, int y, Brush color)
         {
             var rect = new Rectangle
@@ -226,7 +188,6 @@ namespace Tetris
             Canvas.SetTop(rect, y * 30);
             canvas.Children.Add(rect);
         }
-
         private void UpdateInfo()
         {
             ScoreText.Text = engine.Score.ToString();
@@ -234,17 +195,13 @@ namespace Tetris
             UpdateSpeed();
             RedrawNextPiece();
         }
-
         private void RedrawNextPiece()
         {
             NextCanvas.Children.Clear();
             const int small = 24;
-            var mask = new int[4, 4]; // Заглушка, если нужно берем маску из движка
-
-            // Получаем координаты следующей фигуры через движок
+            var mask = new int[4, 4]; 
             var cells = engine.GetCells(engine.NextType, engine.NextRotation, 0, 0);
             int minX = 4, maxX = -1, minY = 4, maxY = -1;
-
             foreach (var (x, y) in cells)
             {
                 if (x < minX) minX = x;
@@ -252,14 +209,11 @@ namespace Tetris
                 if (y < minY) minY = y;
                 if (y > maxY) maxY = y;
             }
-
-            if (maxX < 0) return; // Пустая фигура
-
+            if (maxX < 0) return; 
             int w = (maxX - minX + 1) * small;
             int h = (maxY - minY + 1) * small;
             int offsetX = (120 - w) / 2;
             int offsetY = (120 - h) / 2;
-
             foreach (var (x, y) in cells)
             {
                 var rect = new Rectangle
@@ -275,7 +229,6 @@ namespace Tetris
                 NextCanvas.Children.Add(rect);
             }
         }
-
         private void FocusGame()
         {
             Keyboard.Focus(this);

@@ -67,7 +67,7 @@
                 <Button Content="Выход" Width="150" Height="40" FontSize="20" Margin="10" Click="Exit_Click"/>
             </StackPanel>
 
-            <!-- Панель рекордов (скрыта по умолчанию) -->
+            <!-- Панель рекордов -->
             <Border x:Name="RecordsPanel" BorderBrush="#57031f" BorderThickness="1" Background="#05030d" 
             Visibility="Collapsed" Padding="15" Margin="0,20,0,0" MinWidth="350">
                 <TextBlock x:Name="RecordsText" Foreground="#DDD" FontSize="14" TextAlignment="Center"/>

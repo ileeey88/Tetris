@@ -9,20 +9,17 @@ namespace Tetris
     {
         public string Name { get; set; } = "";
         public int Score { get; set; }
-        public string Difficulty { get; set; } = ""; // Добавлено поле сложности
+        public string Difficulty { get; set; } = ""; 
     }
-
     public static class Records
     {
         private const int MaxRecords = 10;
         private static readonly string FilePath =
             Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "records.txt");
-
         public static List<Record> Load()
         {
             var list = new List<Record>();
             if (!File.Exists(FilePath)) return list;
-
             try
             {
                 foreach (var line in File.ReadAllLines(FilePath))
@@ -36,17 +33,14 @@ namespace Tetris
                         {
                             Name = parts[0].Trim(),
                             Score = score,
-                            // Если сложность не записана (старый формат), ставим прочерк
                             Difficulty = parts.Length > 2 ? parts[2].Trim() : "-"
                         });
                     }
                 }
             }
-            catch { /* Игнорируем ошибки чтения */ }
-
+            catch {  }
             return list.OrderByDescending(r => r.Score).Take(MaxRecords).ToList();
         }
-
         public static void Add(List<Record> records, string name, int score, string difficulty)
         {
             if (string.IsNullOrWhiteSpace(name)) name = "Игрок";
@@ -58,15 +52,13 @@ namespace Tetris
             records.AddRange(top);
             Save(records);
         }
-
         private static void Save(List<Record> records)
         {
             try
             {
-                // Формат: Имя;Очки;Сложность
                 File.WriteAllLines(FilePath, records.Select(r => $"{r.Name};{r.Score};{r.Difficulty}"));
             }
-            catch { /* Игнорируем ошибки записи */ }
+            catch {  }
         }
     }
 }
